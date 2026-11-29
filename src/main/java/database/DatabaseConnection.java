@@ -14,29 +14,45 @@ import java.sql.SQLException;
  */
 public final class DatabaseConnection {
     
-    private static final String SERVER = System.getenv().getOrDefault("DB_SERVER", "localhost");
+    private static final String URL = "jdbc:sqlserver://localhost:1433;"
+                                      + "databaseName=PSCRM;"
+                                      + "encrypt=true;"
+                                      + "trustServerCertificate=true;";
     
-    private static final String PORT = System.getenv().getOrDefault("DB_PORT", "1433");
+    private static final String USER = "sa";
+    private static final String PASSWORD = "UTH123asd!";
+    private static Connection connection = null;
     
-    private static final String DATABASE = System.getenv().getOrDefault("DB_NAME", "PS_CRM");
+    private DatabaseConnection() {}
     
-    private static final String USER = System.getenv().getOrDefault("DB_USER", "sa");
-    
-    private static final String PASSWORD = System.getenv("DB_PASSWORD");
-    
-    private static final String URL = "jdbc:sqlserver://" + SERVER + ":" + PORT
-                                      + "databaseName=" + DATABASE
-                                      + ";encrypt=true"
-                                      + ";trustServerCertificate=true";
-    
-    private DatabaseConnection() {
+    public static Connection getConnection() {
+        try {
+            if(connection == null || connection.isClosed()) {
+                Class.forName("com.microsoft.sqlserver.jfbc.SQLServerDriver");
+                
+                connection = DriverManager.getConnection(URL, USER, PASSWORD);
+                System.out.println("-> Conexion establecida con SQL Server.");
+            }
+        }
+        catch(ClassNotFoundException e) {
+            System.err.println("Error: no se encontro el driver JDBC de SQL Server.\n" + e.getMessage());
+        }
+        catch(SQLException e) {
+            System.err.println("Error al conectar a la base de datos. \n" + e.getMessage());
+        }
         
+        return connection;
     }
     
-    public static Connection getConnection() throws SQLException {
-        if(PASSWORD == null || PASSWORD.isBlank()) {
-            throw new IllegalStateException("La variable DB_PASSWORD no esta configurada.");
+    public static void closeConnection() {
+        try {
+            if(connection != null && connection.isClosed()) {
+                connection.close();
+                System.out.println("-> Conexion con SQL Server cerrada.");
+            }
         }
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        catch(SQLException e) {
+            System.err.println("Error al cerrar la conexion. \n" + e.getMessage());
+        }
     }
 }
