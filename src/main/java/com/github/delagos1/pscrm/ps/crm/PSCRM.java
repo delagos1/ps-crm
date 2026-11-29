@@ -17,33 +17,17 @@ import java.sql.SQLException;
 public class PSCRM {
 
     public static void main(String[] args) {
-        System.out.println("=== Iniciando PS CRM ===");
+        System.out.println("=== Iniciando  PS CRM ===");
         
-        String sql = "SELECT idOrganizacion, nombre, tipo FROM Organizacion";
+        Connection connection = DatabaseConnection.getConnection();
         
-        try {
-            Connection connection = DatabaseConnection.getConnection();
-            
-            PreparedStatement statement = connection.prepareStatement(sql);
-            
-            ResultSet resultSet = statement.executeQuery();
-            
-            System.out.println("=== Conexion con SQL Server exitosa ===");
-            
-            while(resultSet.next()) {
-                int id = resultSet.getInt("idOrganizacion");
-                String nombre = resultSet.getString("nombre");
-                String tipo = resultSet.getString("tipo");
-                
-                System.out.println(id + " | " + nombre + " | " + tipo);
-            }
+        if(connection != null) {
+            System.out.println("La aplicacion se conecto correctamente.");
         }
-        catch(SQLException e) {
-            System.err.println(e.getMessage());
-            e.printStackTrace();
+        else {
+            System.out.println("No fue posible establecer la conexion.");
         }
-        catch(IllegalStateException e) {
-            System.err.println(e.getMessage());
-        }
+        
+        DatabaseConnection.closeConnection();
     }
 }

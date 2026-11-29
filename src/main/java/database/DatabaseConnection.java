@@ -15,7 +15,7 @@ import java.sql.SQLException;
 public final class DatabaseConnection {
     
     private static final String URL = "jdbc:sqlserver://localhost:1433;"
-                                      + "databaseName=PSCRM;"
+                                      + "databaseName=PS_CRM;"
                                       + "encrypt=true;"
                                       + "trustServerCertificate=true;";
     
@@ -28,7 +28,7 @@ public final class DatabaseConnection {
     public static Connection getConnection() {
         try {
             if(connection == null || connection.isClosed()) {
-                Class.forName("com.microsoft.sqlserver.jfbc.SQLServerDriver");
+                Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
                 
                 connection = DriverManager.getConnection(URL, USER, PASSWORD);
                 System.out.println("-> Conexion establecida con SQL Server.");
