@@ -21,4 +21,22 @@ public final class DatabaseConnection {
     private static final String DATABASE = System.getenv().getOrDefault("DB_NAME", "PS_CRM");
     
     private static final String USER = System.getenv().getOrDefault("DB_USER", "sa");
+    
+    private static final String PASSWORD = System.getenv("DB_PASSWORD");
+    
+    private static final String URL = "jdbc:sqlserver://" + SERVER + ":" + PORT
+                                      + "databaseName=" + DATABASE
+                                      + ";encrypt=true"
+                                      + ";trustServerCertificate=true";
+    
+    private DatabaseConnection() {
+        
+    }
+    
+    public static Connection getConnection() throws SQLException {
+        if(PASSWORD == null || PASSWORD.isBlank()) {
+            throw new IllegalStateException("La variable DB_PASSWORD no esta configurada.");
+        }
+        return DriverManager.getConnection(URL, USER, PASSWORD);
+    }
 }

@@ -333,5 +333,16 @@ ON BloqueoAgenda (
 
 INSERT INTO Organizacion (nombre, tipo, telefono, email)
 VALUES ('Clinica Psicologica Demo', 'CLINICA', '0000-0000', 'demo@clinica.local');
+
+
+INSERT INTO Servicio (idOrganizacion, nombre, descripcion, duracionMinutos, precio)
+VALUES (1, 'Evaluacion Inicial', 'Primera Evaluacion del Paciente', 60, 0),
+       (1, 'Psicoterapia Individual', 'Sesion individual de psicoterapia', 50, 0),
+       (1, 'Psicoterapia Infantil', 'Sesion de psicoterapia infantil', 50, 0),
+       (1, 'Terapia de Pareja', 'Sesion de terapa de pareja', 60, 0),
+       (1, 'Orientacion Psicologica', 'Sesion de orientacion psicologica', 45, 0);
 */
 
+SELECT * FROM Organizacion;
+SELECT * FROM Rol;
+SELECT * FROM Servicio;
