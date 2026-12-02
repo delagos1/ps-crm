@@ -4,11 +4,12 @@
 package com.github.delagos1.pscrm.ps.crm;
 
 import dao.PacienteDAO;
-import database.DatabaseConnection;
+import dao.ServicioDAO;
+import dao.ProfesionalDAO;
 import model.Paciente;
 import model.Servicio;
+import model.Profesional;
 import java.time.LocalDate;
-import dao.ServicioDAO;
 
 /**
  *
@@ -20,17 +21,29 @@ public class PSCRM {
 
         System.out.println("=== Iniciando PS CRM ===");
 
+        // Paciente
         PacienteDAO pacienteDAO = new PacienteDAO();
 
         for (Paciente paciente : pacienteDAO.listar()) {
             System.out.println(paciente);
         }
 
+        // Servicio
         ServicioDAO servicioDAO = new ServicioDAO();
         System.out.println("\n=== Servicios ===");
 
         for (Servicio servicio : servicioDAO.listar()) {
             System.out.println(servicio);
+        }
+
+        // Profesional
+        ProfesionalDAO profesionalDAO = new ProfesionalDAO();
+        // Profesional profesional = new Profesional(1, null, "Maria Jose", "Funes", "PSI-001", "Psicologia Clinica", "9999-1234", "mjfunes@clinical.local");
+        // boolean creado = profesionalDAO.crear(profesional);
+
+        // System.out.println(creado ? "Profesional creado." : "Error al crear profesional.");
+        for (Profesional p : profesionalDAO.listarActivos()) {
+            System.out.println(p);
         }
     }
 }
