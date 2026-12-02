@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package dao;
 
 import database.DatabaseConnection;
@@ -13,18 +9,12 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- *
- * @author david
- */
 public class ServicioDAO {
 
     public boolean crear(Servicio servicio) {
         String sql = "INSERT INTO Servicio (idOrganizacion, nombre, descripcion, duracionMinutos, precio) VALUES (?, ?, ?, ?, ?)";
 
-        try {
-            Connection connection = DatabaseConnection.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql);
+        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, servicio.getIdOrganizacion());
             statement.setString(2, servicio.getNombre());
@@ -34,10 +24,7 @@ public class ServicioDAO {
 
             int filas = statement.executeUpdate();
 
-            statement.close();
-
             return filas > 0;
-
         } catch (SQLException e) {
             System.err.println("Error al crear servicio.");
             System.err.println(e.getMessage());
@@ -47,28 +34,18 @@ public class ServicioDAO {
     }
 
     public Servicio buscarPorId(int idServicio) {
-        String sql = "SELECT * FROM Servicio WHERE idServicio = ?";
+        String sql = "SELECT * From Servicio WHERE idServicio = ?";
 
-        try {
-            Connection connection = DatabaseConnection.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql);
+        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, idServicio);
 
-            ResultSet resultSet = statement.executeQuery();
+            try (ResultSet resultSet = statement.executeQuery()) {
 
-            if (resultSet.next()) {
-                Servicio servicio = convertirServicio(resultSet);
-
-                resultSet.close();
-                statement.close();
-
-                return servicio;
+                if (resultSet.next()) {
+                    return convertirServicio(resultSet);
+                }
             }
-
-            resultSet.close();
-            statement.close();
-
         } catch (SQLException e) {
             System.err.println("Error al buscar servicio.");
             System.err.println(e.getMessage());
@@ -82,18 +59,11 @@ public class ServicioDAO {
 
         String sql = "SELECT * FROM Servicio ORDER BY nombre";
 
-        try {
-            Connection connection = DatabaseConnection.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql);
-            ResultSet resultSet = statement.executeQuery();
+        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
 
             while (resultSet.next()) {
                 servicios.add(convertirServicio(resultSet));
             }
-
-            resultSet.close();
-            statement.close();
-
         } catch (SQLException e) {
             System.err.println("Error al listar servicios.");
             System.err.println(e.getMessage());
@@ -107,18 +77,11 @@ public class ServicioDAO {
 
         String sql = "SELECT * FROM Servicio WHERE estado = 'ACTIVO' ORDER BY nombre";
 
-        try {
-            Connection connection = DatabaseConnection.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql);
-            ResultSet resultSet = statement.executeQuery();
+        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
 
             while (resultSet.next()) {
                 servicios.add(convertirServicio(resultSet));
             }
-
-            resultSet.close();
-            statement.close();
-
         } catch (SQLException e) {
             System.err.println("Error al listar servicios activos.");
             System.err.println(e.getMessage());
@@ -130,9 +93,7 @@ public class ServicioDAO {
     public boolean actualizar(Servicio servicio) {
         String sql = "UPDATE Servicio SET nombre = ?, descripcion = ?, duracionMinutos = ?, precio = ? WHERE idServicio = ?";
 
-        try {
-            Connection connection = DatabaseConnection.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql);
+        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, servicio.getNombre());
             statement.setString(2, servicio.getDescripcion());
@@ -142,10 +103,7 @@ public class ServicioDAO {
 
             int filas = statement.executeUpdate();
 
-            statement.close();
-
             return filas > 0;
-
         } catch (SQLException e) {
             System.err.println("Error al actualizar servicio.");
             System.err.println(e.getMessage());
@@ -157,18 +115,13 @@ public class ServicioDAO {
     public boolean desactivar(int idServicio) {
         String sql = "UPDATE Servicio SET estado = 'INACTIVO' WHERE idServicio = ?";
 
-        try {
-            Connection connection = DatabaseConnection.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql);
+        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, idServicio);
 
             int filas = statement.executeUpdate();
 
-            statement.close();
-
             return filas > 0;
-
         } catch (SQLException e) {
             System.err.println("Error al desactivar servicio.");
             System.err.println(e.getMessage());
