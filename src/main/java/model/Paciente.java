@@ -26,6 +26,8 @@ public class Paciente {
     private String estado;
     private LocalDateTime fechaRegistro;
     
+    public Paciente() {}
+    
     public Paciente(int idOrganizacion, String nombres, String apellidos, LocalDate fechaNacimiento, String telefono, 
                     String email, String direccion, String contactoEmergencia, String telefonoEmergencia) {
          this.idOrganizacion = idOrganizacion;
@@ -53,7 +55,7 @@ public class Paciente {
         return idOrganizacion; 
     }
     
-    public void setIdOrghanizacion(int idOrganizacion) {
+    public void setIdOrganizacion(int idOrganizacion) {
         this.idOrganizacion = idOrganizacion;
     }
     
