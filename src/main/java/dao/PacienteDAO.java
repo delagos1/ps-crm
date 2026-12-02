@@ -176,5 +176,25 @@ public class PacienteDAO {
         
         paciente.setIdPaciente(resultSet.getInt("idPaciente"));
         paciente.setIdOrganizacion(resultSet.getInt("idOrganizacion"));
+        paciente.setNombres(resultSet.getString("nombres"));
+        paciente.setApellidos(resultSet.getString("apellidos"));
+        
+        Date fechaNacimiento = resultSet.getDate("fechaNacimiento");
+        if(fechaNacimiento != null) {
+            paciente.setFechaNacimiento(fechaNacimiento.toLocalDate());
+        }
+        
+        paciente.setTelefono(resultSet.getString("telefono"));
+        paciente.setEmail(resultSet.getString("email"));
+        paciente.setDireccion(resultSet.getString("direccion"));
+        paciente.setContactoEmergencia(resultSet.getString("contactoEmergencia"));
+        paciente.setTelefonoEmergencia(resultSet.getString("telefonoEmergencia"));
+        paciente.setEstado(resultSet.getString("estado"));
+        
+        if(resultSet.getTimestamp("fechaRegistro") != null) {
+            paciente.setFechaRegistro(resultSet.getTimestamp("fechaRegistro").toLocalDateTime());
+        }
+        
+        return paciente;
     }
 }

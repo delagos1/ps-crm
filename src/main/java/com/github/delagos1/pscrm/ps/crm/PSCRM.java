@@ -4,11 +4,10 @@
 
 package com.github.delagos1.pscrm.ps.crm;
 
+import dao.PacienteDAO;
 import database.DatabaseConnection;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import model.Paciente;
+import java.time.LocalDate;
 
 /**
  *
@@ -17,15 +16,13 @@ import java.sql.SQLException;
 public class PSCRM {
 
     public static void main(String[] args) {
-        System.out.println("=== Iniciando  PS CRM ===");
+
+        System.out.println("=== Iniciando PS CRM ===");
+
+        PacienteDAO pacienteDAO =new PacienteDAO();
         
-        Connection connection = DatabaseConnection.getConnection();
-        
-        if(connection != null) {
-            System.out.println("La aplicacion se conecto correctamente.");
-        }
-        else {
-            System.out.println("No fue posible establecer la conexion.");
+        for(Paciente paciente : pacienteDAO.listar()) {
+            System.out.println(paciente);
         }
         
         DatabaseConnection.closeConnection();
