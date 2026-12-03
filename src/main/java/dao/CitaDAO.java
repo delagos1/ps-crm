@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package dao;
 
 import database.DatabaseConnection;
@@ -13,37 +9,36 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Time;
 import java.sql.Types;
-import java.util.ArrayList;
-import java.util.List;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- *
- * @author david
- */
 public class CitaDAO {
 
     public boolean crear(Cita cita) {
-        String sql = "INSERT INTO Cita (idOrganizacion, idPaciente, idProfesional, idServicio, fecha, horaInicio, horaFin, duracionPactada, precioPactado, estado, idUsuarioCreacion) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = """
+                INSERT INTO Cita (
+                    idOrganizacion,
+                    idPaciente,
+                    idProfesional,
+                    idServicio,
+                    fecha,
+                    horaInicio,
+                    horaFin,
+                    duracionPactada,
+                    precioPactado,
+                    estado,
+                    idUsuarioCreacion
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """;
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
-            statement.setInt(1, cita.getIdOrganizacion());
-            statement.setInt(2, cita.getIdPaciente());
-            statement.setInt(3, cita.getIdProfesional());
-            statement.setInt(4, cita.getIdServicio());
-            statement.setDate(5, Date.valueOf(cita.getFecha()));
-            statement.setTime(6, Time.valueOf(cita.getHoraInicio()));
-            statement.setTime(7, Time.valueOf(cita.getHoraFin()));
-            statement.setInt(8, cita.getDuracionPactada());
-            statement.setBigDecimal(9, cita.getPrecioPactado());
-            statement.setString(10, cita.getEstado());
-            statement.setInt(11, cita.getIdUsuarioCreacion());
+            asignarParametrosCrear(statement, cita);
 
-            int filas = statement.executeUpdate();
-
-            return filas > 0;
+            return statement.executeUpdate() > 0;
         } catch (SQLException e) {
             System.err.println("Error al crear cita.");
             System.err.println(e.getMessage());
@@ -52,8 +47,38 @@ public class CitaDAO {
         }
     }
 
+    public boolean crear(Connection connection, Cita cita) throws SQLException {
+        String sql = """
+                INSERT INTO Cita (
+                    idOrganizacion,
+                    idPaciente,
+                    idProfesional,
+                    idServicio,
+                    fecha,
+                    horaInicio,
+                    horaFin,
+                    duracionPactada,
+                    precioPactado,
+                    estado,
+                    idUsuarioCreacion
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            asignarParametrosCrear(statement, cita);
+
+            return statement.executeUpdate() > 0;
+        }
+    }
+
     public Cita buscarPorId(int idCita) {
-        String sql = "SELECT * FROM Cita WHERE idCita = ?";
+        String sql = """
+                SELECT *
+                FROM Cita
+                WHERE idCita = ?
+                """;
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
@@ -76,7 +101,11 @@ public class CitaDAO {
     public List<Cita> listar() {
         List<Cita> citas = new ArrayList<>();
 
-        String sql = "SELECT * FROM Cita ORDER BY fecha, horaInicio";
+        String sql = """
+                SELECT *
+                FROM Cita
+                ORDER BY fecha, horaInicio
+                """;
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
 
@@ -94,7 +123,12 @@ public class CitaDAO {
     public List<Cita> listarPorProfesional(int idProfesional) {
         List<Cita> citas = new ArrayList<>();
 
-        String sql = "SELECT * FROM Cita WHERE idProfesional = ? ORDER BY fecha, horaInicio";
+        String sql = """
+                SELECT *
+                FROM Cita
+                WHERE idProfesional = ?
+                ORDER BY fecha, horaInicio
+                """;
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
@@ -117,7 +151,13 @@ public class CitaDAO {
     public List<Cita> listarPorProfesionalYFecha(int idProfesional, LocalDate fecha) {
         List<Cita> citas = new ArrayList<>();
 
-        String sql = "SELECT * FROM Cita WHERE idProfesional = ? AND fecha = ? ORDER BY horaInicio";
+        String sql = """
+                SELECT *
+                FROM Cita
+                WHERE idProfesional = ?
+                AND fecha = ?
+                ORDER BY horaInicio
+                """;
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
@@ -141,7 +181,12 @@ public class CitaDAO {
     public List<Cita> listarPorPaciente(int idPaciente) {
         List<Cita> citas = new ArrayList<>();
 
-        String sql = "SELECT * FROM Cita WHERE idPaciente = ? ORDER BY fecha DESC, horaInicio DESC";
+        String sql = """
+                SELECT *
+                FROM Cita
+                WHERE idPaciente = ?
+                ORDER BY fecha DESC, horaInicio DESC
+                """;
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
@@ -162,16 +207,20 @@ public class CitaDAO {
     }
 
     public boolean actualizarEstado(int idCita, String estado) {
-        String sql = "UPDATE Cita SET estado = ?, fechaModificacion = SYSDATETIME() WHERE idCita = ?";
+        String sql = """
+                UPDATE Cita
+                SET
+                    estado = ?,
+                    fechaModificacion = SYSDATETIME()
+                WHERE idCita = ?
+                """;
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, estado);
             statement.setInt(2, idCita);
 
-            int filas = statement.executeUpdate();
-
-            return filas > 0;
+            return statement.executeUpdate() > 0;
         } catch (SQLException e) {
             System.err.println("Error al actualizar estado de la cita.");
             System.err.println(e.getMessage());
@@ -181,7 +230,14 @@ public class CitaDAO {
     }
 
     public boolean cancelar(int idCita, String motivoCancelacion) {
-        String sql = "UPDATE Cita SET estado = 'CANCELADA', motivoCancelacion = ?, fechaModificacion = SYSDATETIME() WHERE idCita = ?";
+        String sql = """
+                UPDATE Cita
+                SET
+                    estado = 'CANCELADA',
+                    motivoCancelacion = ?,
+                    fechaModificacion = SYSDATETIME()
+                WHERE idCita = ?
+                """;
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
@@ -193,9 +249,7 @@ public class CitaDAO {
 
             statement.setInt(2, idCita);
 
-            int filas = statement.executeUpdate();
-
-            return filas > 0;
+            return statement.executeUpdate() > 0;
         } catch (SQLException e) {
             System.err.println("Error al cancelar cita.");
             System.err.println(e.getMessage());
@@ -205,7 +259,15 @@ public class CitaDAO {
     }
 
     public boolean actualizarFechaHora(Cita cita) {
-        String sql = "UPDATE Cita SET fecha = ?, horaInicio = ?, horaFin = ?, fechaModificacion = SYSDATETIME() WHERE idCita = ?";
+        String sql = """
+                UPDATE Cita
+                SET
+                    fecha = ?,
+                    horaInicio = ?,
+                    horaFin = ?,
+                    fechaModificacion = SYSDATETIME()
+                WHERE idCita = ?
+                """;
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
@@ -214,9 +276,7 @@ public class CitaDAO {
             statement.setTime(3, Time.valueOf(cita.getHoraFin()));
             statement.setInt(4, cita.getIdCita());
 
-            int filas = statement.executeUpdate();
-
-            return filas > 0;
+            return statement.executeUpdate() > 0;
         } catch (SQLException e) {
             System.err.println("Error al actualizar fecha y hora de la cita.");
             System.err.println(e.getMessage());
@@ -225,22 +285,69 @@ public class CitaDAO {
         }
     }
 
-    public boolean existeConflictoHorario(int idProfesional, LocalDate fecha, LocalTime horaInicio, LocalTime horaFin) throws SQLException {
+    public boolean reprogramar(int idCita, LocalDate fecha, LocalTime horaInicio,
+            LocalTime horaFin) {
 
         String sql = """
-                SELECT COUNT(*) AS cantidad
-                FROM Cita
+                UPDATE Cita
+                SET
+                    fecha = ?,
+                    horaInicio = ?,
+                    horaFin = ?,
+                    estado = 'REPROGRAMADA',
+                    fechaModificacion = SYSDATETIME()
+                WHERE idCita = ?
+                """;
+
+        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setDate(1, Date.valueOf(fecha));
+            statement.setTime(2, Time.valueOf(horaInicio));
+            statement.setTime(3, Time.valueOf(horaFin));
+            statement.setInt(4, idCita);
+
+            return statement.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Error al reprogramar cita.");
+            System.err.println(e.getMessage());
+
+            return false;
+        }
+    }
+
+    public boolean existeConflictoHorario(int idProfesional, LocalDate fecha,
+            LocalTime horaInicio, LocalTime horaFin) throws SQLException {
+
+        try (Connection connection = DatabaseConnection.getConnection()) {
+
+            return existeConflictoHorario(
+                    connection,
+                    idProfesional,
+                    fecha,
+                    horaInicio,
+                    horaFin
+            );
+        }
+    }
+
+    public boolean existeConflictoHorario(Connection connection, int idProfesional,
+            LocalDate fecha, LocalTime horaInicio, LocalTime horaFin) throws SQLException {
+
+        String sql = """
+                SELECT TOP 1 idCita
+                FROM Cita WITH (UPDLOCK, HOLDLOCK, INDEX(IX_Cita_Profesional_Fecha))
                 WHERE idProfesional = ?
                 AND fecha = ?
                 AND estado IN (
                     'CONFIRMADA',
+                    'REPROGRAMADA',
                     'EN_ATENCION'
                 )
                 AND horaInicio < CAST(? AS TIME)
                 AND horaFin > CAST(? AS TIME)
                 """;
 
-        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setInt(1, idProfesional);
             statement.setDate(2, Date.valueOf(fecha));
@@ -248,14 +355,25 @@ public class CitaDAO {
             statement.setTime(4, Time.valueOf(horaInicio));
 
             try (ResultSet resultSet = statement.executeQuery()) {
-
-                if (resultSet.next()) {
-                    return resultSet.getInt("cantidad") > 0;
-                }
+                return resultSet.next();
             }
         }
+    }
 
-        return false;
+    private void asignarParametrosCrear(PreparedStatement statement, Cita cita)
+            throws SQLException {
+
+        statement.setInt(1, cita.getIdOrganizacion());
+        statement.setInt(2, cita.getIdPaciente());
+        statement.setInt(3, cita.getIdProfesional());
+        statement.setInt(4, cita.getIdServicio());
+        statement.setDate(5, Date.valueOf(cita.getFecha()));
+        statement.setTime(6, Time.valueOf(cita.getHoraInicio()));
+        statement.setTime(7, Time.valueOf(cita.getHoraFin()));
+        statement.setInt(8, cita.getDuracionPactada());
+        statement.setBigDecimal(9, cita.getPrecioPactado());
+        statement.setString(10, cita.getEstado());
+        statement.setInt(11, cita.getIdUsuarioCreacion());
     }
 
     private Cita convertirCita(ResultSet resultSet) throws SQLException {

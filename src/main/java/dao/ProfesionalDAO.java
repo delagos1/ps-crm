@@ -167,7 +167,7 @@ public class ProfesionalDAO {
         profesional.setNumeroColegiacion(resultSet.getString("numeroColegiacion"));
         profesional.setEspecialidad(resultSet.getString("especialidad"));
         profesional.setTelefono(resultSet.getString("telefono"));
-        profesional.setCorreo(resultSet.getString("correo"));
+        profesional.setCorreo(resultSet.getString("email"));
         profesional.setEstado(resultSet.getString("estado"));
 
         if (resultSet.getTimestamp("fechaCreacion") != null) {
