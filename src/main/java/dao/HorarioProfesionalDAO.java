@@ -108,7 +108,7 @@ public class HorarioProfesionalDAO {
         return horarios;
     }
 
-    public List<HorarioProfesional> listarPorProfesionalYDia(int idProfesional, int diaSemana) {
+    public List<HorarioProfesional> listarPorProfesionalYDia(int idProfesional, int diaSemana) throws SQLException {
         List<HorarioProfesional> horarios = new ArrayList<>();
 
         String sql = "SELECT * FROM HorarioProfesional WHERE idProfesional = ? AND diaSemana = ? AND estado = 'ACTIVO' ORDER BY horaInicio";
@@ -124,11 +124,7 @@ public class HorarioProfesionalDAO {
                     horarios.add(convertirHorario(resultSet));
                 }
             }
-        } catch (SQLException e) {
-            System.err.println("Error al listar horarios por dia.");
-            System.err.println(e.getMessage());
         }
-
         return horarios;
     }
 

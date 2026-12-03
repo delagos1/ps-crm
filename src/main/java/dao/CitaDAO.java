@@ -15,6 +15,8 @@ import java.sql.Time;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 /**
  *
@@ -112,7 +114,7 @@ public class CitaDAO {
         return citas;
     }
 
-    public List<Cita> listarPorProfesionalYFecha(int idProfesional, java.time.LocalDate fecha) {
+    public List<Cita> listarPorProfesionalYFecha(int idProfesional, LocalDate fecha) {
         List<Cita> citas = new ArrayList<>();
 
         String sql = "SELECT * FROM Cita WHERE idProfesional = ? AND fecha = ? ORDER BY horaInicio";
@@ -223,8 +225,7 @@ public class CitaDAO {
         }
     }
 
-    public boolean existeConflictoHorario(int idProfesional, java.time.LocalDate fecha,
-            java.time.LocalTime horaInicio, java.time.LocalTime horaFin) {
+    public boolean existeConflictoHorario(int idProfesional, LocalDate fecha, LocalTime horaInicio, LocalTime horaFin) throws SQLException {
 
         String sql = """
                 SELECT COUNT(*) AS cantidad
@@ -235,8 +236,8 @@ public class CitaDAO {
                     'CONFIRMADA',
                     'EN_ATENCION'
                 )
-                AND horaInicio < ?
-                AND horaFin > ?
+                AND horaInicio < CAST(? AS TIME)
+                AND horaFin > CAST(? AS TIME)
                 """;
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -252,12 +253,9 @@ public class CitaDAO {
                     return resultSet.getInt("cantidad") > 0;
                 }
             }
-        } catch (SQLException e) {
-            System.err.println("Error al verificar conflicto de horario.");
-            System.err.println(e.getMessage());
         }
 
-        return true;
+        return false;
     }
 
     private Cita convertirCita(ResultSet resultSet) throws SQLException {

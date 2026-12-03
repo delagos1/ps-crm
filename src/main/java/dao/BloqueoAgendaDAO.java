@@ -59,7 +59,7 @@ public class BloqueoAgendaDAO {
     }
 
     public BloqueoAgenda buscarPorId(int idBloqueo) {
-        String sql = "SELECT * FROM BloqueAgenda WHERE idBloque = ?";
+        String sql = "SELECT * FROM BloqueoAgenda WHERE idBloqueo = ?";
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
@@ -102,10 +102,10 @@ public class BloqueoAgendaDAO {
         return bloqueos;
     }
 
-    public List<BloqueoAgenda> listarPorProfesionalYFecha(int idProfesional, LocalDate fecha) {
+    public List<BloqueoAgenda> listarPorProfesionalYFecha(int idProfesional, LocalDate fecha) throws SQLException {
         List<BloqueoAgenda> bloqueos = new ArrayList<>();
 
-        String sql = "SELECT * FROM BloqueAgenda WHERE idProfesional = ? AND ? BETWEEN fechaInicio AND fechaFin ORDER BY horarioInicio";
+        String sql = "SELECT * FROM BloqueoAgenda WHERE idProfesional = ? AND ? BETWEEN fechaInicio AND fechaFin ORDER BY horaInicio";
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
@@ -118,11 +118,7 @@ public class BloqueoAgendaDAO {
                     bloqueos.add(convertirBloqueo(resultSet));
                 }
             }
-        } catch (SQLException e) {
-            System.err.println("Error al listar bloqueos por fecha.");
-            System.err.println(e.getMessage());
         }
-
         return bloqueos;
     }
 

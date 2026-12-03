@@ -8,13 +8,18 @@ import dao.ServicioDAO;
 import dao.ProfesionalDAO;
 import dao.HorarioProfesionalDAO;
 import dao.BloqueoAgendaDAO;
+import dao.CitaDAO;
 import model.Paciente;
 import model.Servicio;
 import model.Profesional;
 import model.BloqueoAgenda;
 import model.HorarioProfesional;
+import model.Cita;
+import java.time.LocalDate;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import service.AgendaService;
 
 /**
  *
@@ -50,7 +55,7 @@ public class PSCRM {
         for (Profesional p : profesionalDAO.listarActivos()) {
             System.out.println(p);
         }
-         */
+
 
         HorarioProfesionalDAO horarioDAO = new HorarioProfesionalDAO();
 
@@ -81,6 +86,64 @@ public class PSCRM {
                 creado
                         ? "Bloqueo creado correctamente."
                         : "No se pudo crear el bloqueo."
+        );
+         */
+
+        // Prueba Cita
+        CitaDAO citaDAO = new CitaDAO();
+
+        /*
+        Cita cita = new Cita(
+                1,
+                1,
+                2,
+                2,
+                LocalDate.of(2026, 12, 7),
+                LocalTime.of(9, 0),
+                LocalTime.of(9, 50),
+                50,
+                new BigDecimal("800.00"),
+                1
+        );
+         */
+        // boolean creada = citaDAO.crear(cita);
+        // System.out.println(creada ? "Cita creada correctamente." : "No se pudo crear la cita.");
+        for (Cita c : citaDAO.listar()) {
+            System.out.println(c);
+        }
+
+        boolean conflicto = citaDAO.existeConflictoHorario(2, LocalDate.of(2026, 12, 7), LocalTime.of(8, 10), LocalTime.of(9, 0));
+
+        System.out.println("Existe conflicto: " + conflicto);
+
+        AgendaService agendaService = new AgendaService();
+
+        // boolean disponible = agendaService.estaDisponible(2, LocalDate.of(2026, 12, 7), LocalTime.of(10, 0), 50);
+        // System.out.println(disponible ? "Horario disponible." : "Horario no disponible.");
+        BloqueoAgenda bloqueo = new BloqueoAgenda(
+                2,
+                LocalDate.of(2026, 12, 7),
+                LocalDate.of(2026, 12, 7),
+                LocalTime.of(10, 0),
+                LocalTime.of(11, 0),
+                "REUNION",
+                "Reunion de prueba"
+        );
+
+        BloqueoAgendaDAO bloqueoDAO = new BloqueoAgendaDAO();
+        bloqueoDAO.crear(bloqueo);
+
+        boolean disponible = agendaService.estaDisponible(
+                2,
+                LocalDate.of(2026, 12, 7),
+                LocalTime.of(10, 15),
+                50
+        );
+
+        System.out.println(
+                disponible
+                        ? "Horario disponible."
+                        : "Horario no disponible."
         );
     }
 }
