@@ -206,26 +206,22 @@ public class CitaDAO {
         return citas;
     }
 
-    public boolean actualizarEstado(int idCita, String estado) {
+    public boolean actualizarEstado(Connection connection, int idCita, String estadoAnterior, String estadoNuevo) throws SQLException {
         String sql = """
-                UPDATE Cita
-                SET
-                    estado = ?,
-                    fechaModificacion = SYSDATETIME()
-                WHERE idCita = ?
-                """;
+            UPDATE Cita
+            SET
+                estado = ?,
+                fechaModificacion = SYSDATETIME()
+            WHERE idCita = ?
+            AND estado = ?
+            """;
 
-        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
-
-            statement.setString(1, estado);
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, estadoNuevo);
             statement.setInt(2, idCita);
+            statement.setString(3, estadoAnterior);
 
             return statement.executeUpdate() > 0;
-        } catch (SQLException e) {
-            System.err.println("Error al actualizar estado de la cita.");
-            System.err.println(e.getMessage());
-
-            return false;
         }
     }
 

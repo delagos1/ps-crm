@@ -32,15 +32,8 @@ public class PSCRM {
 
         CitaService citaService = new CitaService();
 
-        boolean cancelada = citaService.cancelarCita(
-                2,
-                "Paciente solicito cancelar la cita."
-        );
+        boolean resultado = citaService.crearCita(1, 1, 2, 2, LocalDate.of(2026, 12, 14), LocalTime.of(10, 0), 1);
 
-        System.out.println(
-                cancelada
-                        ? "Cita cancelada correctamente."
-                        : "No se pudo cancelar la cita."
-        );
+        System.out.println("Resultado: " + resultado);
     }
 }
