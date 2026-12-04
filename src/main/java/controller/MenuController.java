@@ -503,7 +503,7 @@ public class MenuController {
             }
         }
         vista.fila("Pagos registrados", cantidad);
-        vista.fila("Ingresos simulados (L)", total);
+        vista.fila("Ingresos (L)", total);
         accion("Actualizar", this::reportes);
     }
 }
