@@ -82,7 +82,7 @@ public class BloqueoAgendaDAO {
     public List<BloqueoAgenda> listarPorProfesional(int idProfesional) {
         List<BloqueoAgenda> bloqueos = new ArrayList<>();
 
-        String sql = "SELECT * FROM BloqueoAgenda WHERE idProfesional = ? ORDER BY fechaInicio, horarioInicio";
+        String sql = "SELECT * FROM BloqueoAgenda WHERE idProfesional = ? ORDER BY fechaInicio, horaInicio";
 
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
 
